@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yousef Mo7amed — Software Developer, Cairo (demo)</title>
+<meta name="description" content="Yousef Mo7amed, software developer in Cairo. Demo portfolio concept: an interactive world with the readable record underneath.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.className = "js";</script>
+<style>
+  :root{
+    --bg:#07080a;
+    --ink:#f2efe8;
+    --dim:#9b978e;
+    --line:rgba(242,239,232,.14);
+    --accent:#ff5a36;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --pad:clamp(18px,4.5vw,64px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#0b0b0b}
+
+  /* ---------- the world layer ---------- */
+  #world{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .js #world{display:block;opacity:0}
+  .js #world.live{opacity:1}
+  .veil{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(120% 85% at 62% 42%,rgba(7,8,10,0) 0%,rgba(7,8,10,.18) 58%,rgba(7,8,10,.88) 100%),
+      linear-gradient(90deg,rgba(7,8,10,.86) 0%,rgba(7,8,10,.5) 42%,rgba(7,8,10,0) 72%),
+      linear-gradient(180deg,rgba(7,8,10,.6) 0%,rgba(7,8,10,0) 20%,rgba(7,8,10,0) 74%,rgba(7,8,10,.8) 100%);
+  }
+  @media(max-width:760px){
+    .js #world.live{opacity:.5}
+    .veil{background:
+      radial-gradient(120% 85% at 50% 40%,rgba(7,8,10,.6) 0%,rgba(7,8,10,.74) 60%,rgba(7,8,10,.94) 100%),
+      linear-gradient(180deg,rgba(7,8,10,.6) 0%,rgba(7,8,10,.3) 20%,rgba(7,8,10,.3) 74%,rgba(7,8,10,.85) 100%);}
+  }
+  .no-js .veil,.no-js #world,.no-js .cue{display:none}
+  .no-js body,.no-js{background:radial-gradient(90% 60% at 50% 0%,#131720 0%,#07080a 60%) fixed}
+
+  .wrap{position:relative;z-index:2}
+
+  /* ---------- chrome ---------- */
+  header.top{
+    position:fixed;top:0;left:0;right:0;z-index:5;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px var(--pad);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);
+    background:linear-gradient(180deg,rgba(7,8,10,.9),rgba(7,8,10,0));
+  }
+  header.top .me{color:var(--ink);text-decoration:none;letter-spacing:.16em}
+  header.top .me b{font-weight:600}
+  header.top nav{display:flex;gap:18px;align-items:center}
+  header.top a{text-decoration:none;transition:color .2s}
+  header.top a:hover,header.top a:focus-visible{color:var(--ink)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:8px;vertical-align:1px}
+  @media(max-width:640px){ header.top .geo{display:none} }
+
+  /* ---------- type ---------- */
+  h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .hero{
+    min-height:100svh;display:grid;align-content:center;
+    padding:120px var(--pad) 80px;position:relative;
+  }
+  .hero h1{
+    font-size:clamp(44px,10.5vw,132px);line-height:.92;letter-spacing:-.045em;
+    margin:18px 0 0;max-width:12ch;
+  }
+  .hero h1 span{display:block;color:var(--dim);font-size:.42em;letter-spacing:-.02em;line-height:1.1;margin-top:.18em}
+  .hero p.lede{
+    margin:26px 0 0;max-width:34ch;font-size:clamp(16px,2.1vw,21px);line-height:1.5;color:#d9d5cc;
+  }
+  .hero .meta{
+    margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  }
+  .cue{
+    position:absolute;left:var(--pad);bottom:34px;display:flex;align-items:center;gap:12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  }
+  .cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--accent),transparent);animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%,100%{transform:translateY(-6px);opacity:.4}50%{transform:translateY(6px);opacity:1}}
+
+  /* ---------- stations ---------- */
+  section.station{
+    min-height:104svh;display:grid;align-items:center;
+    padding:16svh var(--pad);position:relative;
+  }
+  section.station.right{justify-items:end}
+  .card{
+    width:min(560px,100%);
+    border-top:1px solid var(--line);
+    padding-top:22px;
+  }
+  .tagrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .chip{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--dim);white-space:nowrap;
+  }
+  .chip.demo{color:var(--accent);border-color:rgba(255,90,54,.45)}
+  .station h2{
+    font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.035em;margin:20px 0 0;
+  }
+  .station h2 em{font-style:normal;color:var(--dim)}
+  .station .role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:12px}
+  dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:26px 0 0;font-size:14.5px;line-height:1.5}
+  dl.facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+  dl.facts dd{margin:0;color:#e6e2da}
+  .stack{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+  .stack li{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:3px 7px}
+  .linkline{margin-top:26px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .linkline a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(242,239,232,.3);padding-bottom:2px}
+  .linkline a:hover{border-color:var(--accent);color:var(--accent)}
+  .linkline span{color:var(--dim)}
+  .station .idx{
+    position:absolute;top:16svh;right:var(--pad);font-family:var(--mono);
+    font-size:clamp(52px,9vw,120px);line-height:.8;color:rgba(242,239,232,.07);letter-spacing:-.04em;
+  }
+  section.station.right .idx{right:auto;left:var(--pad)}
+
+  /* ---------- about + contact ---------- */
+  .about{padding:14svh var(--pad);border-top:1px solid var(--line);background:rgba(7,8,10,.72);backdrop-filter:blur(2px)}
+  .about .grid{display:grid;gap:clamp(24px,5vw,72px);grid-template-columns:1fr;max-width:1080px}
+  @media(min-width:820px){ .about .grid{grid-template-columns:1.15fr .85fr} }
+  .about h2{font-size:clamp(26px,3.4vw,40px);line-height:1.12;letter-spacing:-.03em;max-width:22ch}
+  .about p{color:#cfcbc2;max-width:52ch;margin:18px 0 0}
+  .about ul{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .about ul li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .about ul li b{color:var(--ink);font-weight:500}
+  .contact{padding:16svh var(--pad) 12svh;border-top:1px solid var(--line);background:rgba(7,8,10,.86)}
+  .contact h2{font-size:clamp(34px,7vw,84px);line-height:.95;letter-spacing:-.045em;margin:0}
+  .contact .mail{
+    display:inline-block;margin-top:26px;font-size:clamp(17px,2.6vw,26px);letter-spacing:-.01em;
+    color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:6px;word-break:break-all;
+  }
+  .contact .mail:hover{color:var(--accent)}
+  .contact .note{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  footer{
+    padding:26px var(--pad) 40px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    background:rgba(7,8,10,.94);
+  }
+  footer .demo{color:var(--accent)}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  @media(prefers-reduced-motion:reduce){
+    .cue i{animation:none}
+    .js #world{transition:none}
+  }
+  @media(max-width:400px){
+    .station .idx{display:none}
+    .hero h1{font-size:clamp(38px,12vw,64px)}
+  }
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="me" href="#top"><span class="dot"></span><b>Yousef Mo7amed</b></a>
+  <nav>
+    <span class="geo">Cairo · 30.04°N 31.24°E</span>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <p class="eyebrow">Software developer · Cairo, Egypt</p>
+    <h1>Yousef Mo7amed<span>Interfaces, systems, and the parts you don't see.</span></h1>
+    <p class="lede">I build software in Cairo: interfaces, systems, and the unseen parts that decide whether a thing holds up.</p>
+    <div class="meta">
+      <span>Three selected projects</span>
+      <span>Demo content</span>
+      <span>2026</span>
+    </div>
+    <div class="cue"><i></i><span>Scroll to travel</span></div>
+  </section>
+
+  <section class="station" id="work" data-station="0">
+    <span class="idx" aria-hidden="true">01</span>
+    <article class="card">
+      <div class="tagrow">
+        <p class="eyebrow">Station 01 / 03</p>
+        <span class="chip demo">Demo</span>
+      </div>
+      <h2>Mat3am</h2>
+      <p class="role">Arabic-first restaurant ordering</p>
+      <dl class="facts">
+        <dt>Problem</dt>
+        <dd>Neighbourhood restaurants took orders over WhatsApp voice notes, then retyped every one into a till.</dd>
+        <dt>Built</dt>
+        <dd>A right-to-left ordering flow and a live status board the kitchen updates from one tablet, so the customer watches the order move instead of calling to ask.</dd>
+      </dl>
+      <ul class="stack"><li>Next.js</li><li>Postgres</li><li>Server-sent events</li><li>Arabic RTL</li></ul>
+      <p class="linkline"><span>Link</span><a href="#work" aria-label="Mat3am link slot, demo">mat3am.example — slot</a></p>
+    </article>
+  </section>
+
+  <section class="station right" data-station="1">
+    <span class="idx" aria-hidden="true">02</span>
+    <article class="card">
+      <div class="tagrow">
+        <p class="eyebrow">Station 02 / 03</p>
+        <span class="chip demo">Demo</span>
+      </div>
+      <h2>Fleet Ops</h2>
+      <p class="role">Realtime operations dashboard</p>
+      <dl class="facts">
+        <dt>Problem</dt>
+        <dd>Dispatchers learned a delivery was late when the customer called, not while there was still time to fix it.</dd>
+        <dt>Built</dt>
+        <dd>A live map with per-courier SLA timers and an exception queue that ranks late orders by what the delay costs.</dd>
+      </dl>
+      <ul class="stack"><li>React</li><li>TypeScript</li><li>WebSockets</li><li>Redis</li><li>MapLibre</li></ul>
+      <p class="linkline"><span>Link</span><a href="#work" aria-label="Fleet Ops link slot, demo">fleet.example — slot</a></p>
+    </article>
+  </section>
+
+  <section class="station" data-station="2">
+    <span class="idx" aria-hidden="true">03</span>
+    <article class="card">
+      <div class="tagrow">
+        <p class="eyebrow">Station 03 / 03</p>
+        <span class="chip demo">Demo</span>
+      </div>
+      <h2>schema2api</h2>
+      <p class="role">Postgres schema to typed clients</p>
+      <dl class="facts">
+        <dt>Problem</dt>
+        <dd>Every service re-derived the same types by hand, and quietly drifted from the database.</dd>
+        <dt>Built</dt>
+        <dd>A small CLI that reads the catalog, emits typed clients with runtime validators, and fails CI the moment a schema change would break a caller.</dd>
+      </dl>
+      <ul class="stack"><li>Go</li><li>Postgres</li><li>TypeScript</li></ul>
+      <p class="linkline"><span>Link</span><a href="#work" aria-label="schema2api link slot, demo">schema2api — slot</a></p>
+    </article>
+  </section>
+
+  <section class="about">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Most of the work is invisible. That's the part I care about.</h2>
+        <p>I write the interface people touch and the system underneath it: the migration that has to be safe, the retry that has to be idempotent, the state that has to survive a bad connection on a phone in a kitchen.</p>
+        <p>Based in Cairo, working in English and Arabic.</p>
+      </div>
+      <ul>
+        <li><span>Role</span><b>Software developer</b></li>
+        <li><span>Base</span><b>Cairo, EG</b></li>
+        <li><span>Focus</span><b>Product interfaces, backend</b></li>
+        <li><span>GitHub</span><b>yousefmo7amed-dev</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Say hello.</h2>
+    <a class="mail" href="mailto:hello@yousefmo7amed.dev">hello@yousefmo7amed.dev</a>
+    <p class="note">Demo address — not a real inbox</p>
+  </section>
+</main>
+
+<footer>
+  <span>Yousef Mo7amed · Cairo</span>
+  <span class="demo">Demo content: projects, copy and email are placeholders</span>
+  <span>Direction A — World</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var canvas = document.getElementById("world");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- content sections drive the camera ---- */
+  var stations = [].slice.call(document.querySelectorAll("section.station"));
+  var depths = [];           /* normalized scroll position of each station */
+  var depth = 46;            /* world length in units */
+  var progress = 0, target = 0;
+  var px = 0, py = 0, tx = 0, ty = 0;
+  var camZ = 0, shiftX = -0.34, shiftY = -0.05;
+
+  function measure(){
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    depths = stations.map(function(s){
+      var c = s.offsetTop + s.offsetHeight * 0.45;
+      return Math.min(1, Math.max(0, c / max));
+    });
+  }
+
+  function onScroll(){
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    target = Math.min(1, Math.max(0, window.scrollY / max));
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", function(){ measure(); onScroll(); }, {passive:true});
+  window.addEventListener("pointermove", function(e){
+    tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, {passive:true});
+
+  /* ---- WebGL ---- */
+  var gl = null;
+  try {
+    gl = canvas.getContext("webgl", {antialias:true, alpha:false}) ||
+         canvas.getContext("experimental-webgl");
+  } catch(e){ gl = null; }
+  if (!gl){ canvas.style.display = "none"; return; }
+
+  var vs = [
+    "attribute vec3 aPos;",
+    "attribute float aA;",
+    "attribute float aS;",
+    "uniform mat4 uMVP;",
+    "uniform float uPoint;",
+    "varying float vA;",
+    "void main(){",
+    "  vec4 p = uMVP * vec4(aPos, 1.0);",
+    "  gl_Position = p;",
+    "  if (uPoint > 0.5) { gl_PointSize = clamp(aS * 260.0 / max(0.001, -p.z), 0.6, 5.0); }",
+    "  else { gl_PointSize = 1.0; }",
+    "  vA = aA * clamp(1.0 - (-p.z) / 80.0, 0.05, 1.0);",
+    "}"
+  ].join("\n");
+  var fs = [
+    "precision highp float;",
+    "uniform vec3 uColor;",
+    "uniform float uAlpha;",
+    "uniform float uPoint;",
+    "varying float vA;",
+    "void main(){",
+    "  if (uPoint > 0.5) {",
+    "    vec2 d = gl_PointCoord - vec2(0.5);",
+    "    if (dot(d,d) > 0.25) discard;",
+    "  }",
+    "  gl_FragColor = vec4(uColor, uAlpha * vA);",
+    "}"
+  ].join("\n");
+
+  function sh(type, src){
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { return null; }
+    return s;
+  }
+  var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+  if (!v || !f){ canvas.style.display = "none"; return; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)){ canvas.style.display = "none"; return; }
+  gl.useProgram(prog);
+
+  var aPos = gl.getAttribLocation(prog, "aPos");
+  var aA   = gl.getAttribLocation(prog, "aA");
+  var aS   = gl.getAttribLocation(prog, "aS");
+  var uMVP = gl.getUniformLocation(prog, "uMVP");
+  var uColor = gl.getUniformLocation(prog, "uColor");
+  var uAlpha = gl.getUniformLocation(prog, "uAlpha");
+  var uPoint = gl.getUniformLocation(prog, "uPoint");
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  function buffer(data){
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return b;
+  }
+
+  /* tunnel: rings of points that give the space its shape */
+  var seed = 20260617;
+  function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  var tunnel = [], TR = 3.4, TSEG = 26;
+  for (var tz=6; tz>-depth; tz-=1.15){
+    var fade = 1 - ((6 - tz) / depth) * 0.8;
+    for (var ti=0; ti<TSEG; ti++){
+      var ta = ti / TSEG * Math.PI * 2 + tz * 0.055;
+      var jr = TR + Math.sin(tz*0.7 + ti*1.3) * 0.2;
+      tunnel.push(Math.cos(ta)*jr, Math.sin(ta)*jr*0.8 - 0.2, tz, 0.42*fade, 0.9 + Math.abs(Math.sin(ti*1.7 + tz)) * 0.7);
+    }
+  }
+  var tunnelBuf = buffer(tunnel);
+
+  /* dust: loose points drifting inside the tube */
+  var N = 620, dust = new Float32Array(N*5);
+  for (var i=0;i<N;i++){
+    var ang = rnd()*Math.PI*2, rad = 0.5 + Math.pow(rnd(),0.7)*2.9;
+    dust[i*5+0] = Math.cos(ang)*rad;
+    dust[i*5+1] = Math.sin(ang)*rad*0.8 - 0.2;
+    dust[i*5+2] = 6 - Math.pow(rnd(),0.85)*depth;
+    dust[i*5+3] = 0.2 + rnd()*0.75;
+    dust[i*5+4] = 0.6 + rnd()*1.6;
+  }
+  var dustBuf = buffer(dust);
+
+  /* floor: a grid that reads as ground */
+  var grid = [];
+  function seg(x1,y1,z1,a1,x2,y2,z2,a2){ grid.push(x1,y1,z1,a1,1, x2,y2,z2,a2,1); }
+  for (var gx=-8; gx<=8; gx++){
+    seg(gx,-3.0,7, gx===0?0.95:0.3, gx,-3.0,-depth, gx===0?0.3:0.05);
+  }
+  for (var gz=7; gz>=-depth; gz-=2.5){
+    seg(-8,-3.0,gz, 0.26, 8,-3.0,gz, 0.26);
+  }
+  var gridBuf = buffer(grid);
+
+  /* gates: one portal per station, set ahead of the camera path */
+  var SEG = 80, gates = [], gateCount = [], GR = 4.2;
+  for (var s2=0;s2<3;s2++){
+    var arr = [];
+    for (var k=0;k<SEG;k++){
+      var a1 = k/SEG*Math.PI*2, a2 = (k+1)/SEG*Math.PI*2;
+      arr.push(Math.cos(a1)*GR, Math.sin(a1)*GR*0.86, 0, 1,1, Math.cos(a2)*GR, Math.sin(a2)*GR*0.86, 0, 1,1);
+      arr.push(Math.cos(a1)*(GR+0.16), Math.sin(a1)*(GR+0.16)*0.86, 0, 0.22,1, Math.cos(a2)*(GR+0.16), Math.sin(a2)*(GR+0.16)*0.86, 0, 0.22,1);
+    }
+    for (var q=0;q<4;q++){
+      var aq = q*Math.PI/2, xq = Math.cos(aq)*GR, yq = Math.sin(aq)*GR*0.86;
+      arr.push(xq, yq, 0, 0.7,1, xq, yq-1.6, 0, 0.12,1);
+    }
+    gateCount.push(arr.length/5);
+    gates.push(buffer(arr));
+  }
+
+  /* the path the camera travels, drawn on the floor */
+  var pathBuf = buffer([0,-2.99,6, 0.85,1, 0,-2.99,-depth, 0.1,1]);
+
+  function bind(buf, stride){
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, stride*4, 0);
+    gl.enableVertexAttribArray(aA);   gl.vertexAttribPointer(aA, 1, gl.FLOAT, false, stride*4, 12);
+    gl.enableVertexAttribArray(aS);   gl.vertexAttribPointer(aS, 1, gl.FLOAT, false, stride*4, 16);
+  }
+
+  function perspective(fovy, aspect, near, far){
+    var t = 1/Math.tan(fovy/2), nf = 1/(near-far);
+    return [t/aspect,0,0,0, 0,t,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+  }
+  function mul(a,b){
+    var o = new Array(16);
+    for (var c=0;c<4;c++) for (var r=0;r<4;r++){
+      o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    }
+    return o;
+  }
+  function translate(x,y,z){ return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; }
+  function rotateX(a){ var c=Math.cos(a),s=Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
+  function rotateY(a){ var c=Math.cos(a),s=Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; }
+
+  var dpr = 1, W = 0, H = 0;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.floor(W*dpr));
+    canvas.height = Math.max(1, Math.floor(H*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  resize();
+  window.addEventListener("resize", resize, {passive:true});
+
+  var t0 = 0, running = false, visible = true, last = 0, tsec = 0;
+
+  function draw(now){
+    if (W !== canvas.clientWidth || H !== canvas.clientHeight) resize();
+    var aspect = Math.max(0.4, W / Math.max(1,H));
+    var proj = perspective(0.95, aspect, 0.1, 90);
+    proj[8] = shiftX; proj[9] = shiftY;
+    var view = mul(rotateY(px*0.09), mul(rotateX(0.05 - py*0.03), translate(-px*0.45, -py*0.24, camZ)));
+    var mvp = mul(proj, view);
+    gl.uniformMatrix4fv(uMVP, false, new Float32Array(mvp));
+    gl.clearColor(0.027,0.031,0.039,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    /* tunnel */
+    bind(tunnelBuf, 5);
+    gl.uniform1f(uPoint, 1);
+    gl.uniform3f(uColor, 0.9, 0.87, 0.82);
+    gl.uniform1f(uAlpha, 1.0);
+    gl.drawArrays(gl.POINTS, 0, tunnel.length/5);
+
+    /* dust */
+    bind(dustBuf, 5);
+    gl.uniform1f(uPoint, 1);
+    gl.uniform3f(uColor, 0.96, 0.94, 0.89);
+    gl.uniform1f(uAlpha, 0.95);
+    gl.drawArrays(gl.POINTS, 0, N);
+
+    /* floor */
+    bind(gridBuf, 5);
+    gl.uniform1f(uPoint, 0);
+    gl.uniform3f(uColor, 0.9, 0.88, 0.84);
+    gl.uniform1f(uAlpha, 0.55);
+    gl.drawArrays(gl.LINES, 0, grid.length/5);
+
+    /* path */
+    bind(pathBuf, 5);
+    gl.uniform1f(uPoint, 0);
+    gl.uniform3f(uColor, 1.0, 0.36, 0.21);
+    gl.uniform1f(uAlpha, 0.55);
+    gl.drawArrays(gl.LINES, 0, 2);
+
+    /* gates */
+    for (var s=0;s<3;s++){
+      var d = depths[s] === undefined ? (s+1)/4 : depths[s];
+      var z = -d * depth - 7;
+      var near = Math.abs(progress - d);
+      var lit = Math.max(0, 1 - near*3.2);
+      var alpha = 0.26 + lit*0.74;
+      var sc = 1 + lit*0.04;
+      var gateMvp = mul(proj, mul(view, mul(translate(0,0,z), [sc,0,0,0, 0,sc,0,0, 0,0,1,0, 0,0,0,1])));
+      gl.uniformMatrix4fv(uMVP, false, new Float32Array(gateMvp));
+      bind(gates[s], 5);
+      gl.uniform1f(uPoint, 0);
+      gl.uniform3f(uColor, 1.0, 0.38 + lit*0.32, 0.24 + lit*0.2);
+      gl.uniform1f(uAlpha, alpha);
+      gl.drawArrays(gl.LINES, 0, gateCount[s]);
+    }
+
+    canvas.classList.add("live");
+  }
+
+  function place(k){
+    camZ = -progress * depth + 3.2;
+    var nearest = 0, best = 9;
+    for (var i2=0;i2<3;i2++){
+      var dd = Math.abs(progress - (depths[i2] === undefined ? 1 : depths[i2]));
+      if (dd < best){ best = dd; nearest = i2; }
+    }
+    var wide = window.innerWidth > 760;
+    var want = wide ? (nearest === 1 ? 0.36 : -0.34) : -0.02;
+    shiftX += (want - shiftX) * k;
+  }
+
+  function frame(now){
+    if (!running) return;
+    var dt = Math.min(64, now - last) / 1000;
+    last = now; tsec += dt;
+    progress += (target - progress) * Math.min(1, dt*5.2);
+    px += (tx - px) * Math.min(1, dt*2.4);
+    py += (ty - py) * Math.min(1, dt*2.4);
+    place(Math.min(1, dt*2.0));
+    /* gentle drift so the world feels alive without stealing attention */
+    camZ += Math.sin(tsec*0.35) * 0.16;
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  function start(){
+    if (reduce){
+      /* no autoplay motion: the world is drawn once and follows the reader's own scroll */
+      measure(); onScroll(); progress = target; place(1);
+      draw(0);
+      var queued = false;
+      window.addEventListener("scroll", function(){
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function(){
+          queued = false; onScroll(); progress = target; place(1); draw(0);
+        });
+      }, {passive:true});
+      return;
+    }
+    running = true; last = performance.now();
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if (reduce) return;
+    if (document.hidden){ running = false; }
+    else if (!running){ running = true; last = performance.now(); requestAnimationFrame(frame); }
+  });
+
+  /* build the depths after fonts/layout settle */
+  measure(); onScroll(); progress = target;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener("load", measure);
+  start();
+})();
+</script>
+</body>
+</html>
