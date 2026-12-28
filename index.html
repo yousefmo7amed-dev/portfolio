@@ -955,8 +955,8 @@ section { position: relative; }
   function buildLattice() {
     var nodes = [], edges = [];
     var shells = [
-      { n: 6, scale: 1.15, tilt: 0 },
-      { n: 4, scale: 1.88, tilt: Math.PI / 4 }
+      { n: 5, scale: 0.92, tilt: 0 },
+      { n: 3, scale: 1.80, tilt: Math.PI / 4 }
     ];
     for (var s = 0; s < shells.length; s++) {
       var sh = shells[s], n = sh.n, base = nodes.length / 3;
@@ -1313,7 +1313,7 @@ section { position: relative; }
     var r = renderer;
     var aspect = canvas.width / Math.max(1, canvas.height);
     var wide = aspect > 1.05;
-    var offX = (wide ? 1.30 : 0.0) + prog * (wide ? 2.5 : 1.1);
+    var offX = (wide ? 1.48 : 0.0) + prog * (wide ? 2.5 : 1.1);
     var offY = (wide ? 0.10 : 0.62) - prog * 0.55;
     var fade = 1 - Math.min(1, Math.max(0, (prog - 0.02) / 0.30)) * 0.90;
     fade = fade * fade * (wide ? 1.0 : 0.40);
@@ -1327,7 +1327,7 @@ section { position: relative; }
     /* atmosphere: one soft warm field behind everything */
     gl.useProgram(r.pQuad.id);
     gl.bindVertexArray(r.vaoQuad);
-    gl.uniform2f(r.pQuad.u.uCenter, wide ? 0.70 : 0.5, wide ? 0.44 : 0.40);
+    gl.uniform2f(r.pQuad.u.uCenter, wide ? 0.725 : 0.5, wide ? 0.44 : 0.40);
     gl.uniform2f(r.pQuad.u.uAspect, aspect, 1.0);
     gl.uniform3f(r.pQuad.u.uColor, 0.60, 0.32, 0.10);
     gl.uniform1f(r.pQuad.u.uRadius, wide ? 0.66 : 0.86);
@@ -1371,7 +1371,7 @@ section { position: relative; }
     gl.uniform1f(r.pPoint.u.uTime, time);
     gl.uniform1f(r.pPoint.u.uProg, prog);
     gl.uniform3f(r.pPoint.u.uOffset, offX, offY, 0.0);
-    gl.uniform1f(r.pPoint.u.uPointScale, 2.2);
+    gl.uniform1f(r.pPoint.u.uPointScale, 2.0);
     gl.uniform1f(r.pPoint.u.uFade, fade);
     gl.uniform3f(r.pPoint.u.uColA, 0.95, 0.62, 0.24);
     gl.uniform3f(r.pPoint.u.uColB, 0.96, 0.93, 0.87);
