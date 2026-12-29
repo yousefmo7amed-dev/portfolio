@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" dir="ltr" data-theme="light">
 <head>
+<!-- v5 build: bilingual EN/AR, mobile-first. Single file, no external requests. -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yousef Mo7amed — Software developer, Cairo</title>
@@ -675,6 +677,12 @@ if(l==='ar'){r.setAttribute('lang','ar');r.setAttribute('dir','rtl');}
       var v=el.getAttribute('data-ph-'+l);
       if(v){el.setAttribute('placeholder',v);}
     });
+    var navEl=document.querySelector('nav.main');
+    if(navEl){navEl.setAttribute('aria-label',l==='ar'?'\u0627\u0644\u0623\u0642\u0633\u0627\u0645':'Sections');}
+    var segEl=document.querySelector('.seg');
+    if(segEl){segEl.setAttribute('aria-label',l==='ar'?'\u0627\u0644\u0644\u063a\u0629':'Language');}
+    var thEl=document.getElementById('theme');
+    if(thEl){setTheme(root.getAttribute('data-theme')||'light');}
     try{localStorage.setItem('ym-lang',l);}catch(e){}
     updatePreview();
   }
@@ -696,6 +704,7 @@ if(l==='ar'){r.setAttribute('lang','ar');r.setAttribute('dir','rtl');}
     try{localStorage.setItem('ym-theme',t);}catch(e){}
   }
   if(tBtn){tBtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});}
+  setTheme(root.getAttribute('data-theme')==='dark'?'dark':'light');
 
   /* contact handoff */
   var form=document.getElementById('handoff');
